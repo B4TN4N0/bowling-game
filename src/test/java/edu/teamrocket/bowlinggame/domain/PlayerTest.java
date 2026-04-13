@@ -1,23 +1,19 @@
 package edu.teamrocket.bowlinggame.domain;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 class PlayerTest {
 
-    private Player player;
-
-    @BeforeEach
-    void setUp() {
-        player = new Player("El Pepe");
+    @Test
+    void testPlayerCreation() {
+        Player player = new Player("El Pepe");
+        assertEquals("El Pepe", player.getName(), "El nombre del jugador debería coincidir.");
     }
 
     @Test
-    void testPlayerCreation() {
-        assertNotNull(player);
-        assertEquals("El Pepe", player.getName());
+    void testPlayerHasScorecard() {
+        Player player = new Player("Ete Sech");
+        assertNotNull(player.getScorecard(), "Cada jugador debe iniciar con una Scorecard propia.");
     }
 }
